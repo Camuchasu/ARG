@@ -1,0 +1,27 @@
+{
+  "note": "entries は日記のIDごとに、段階（stages.json の id）→ 腐敗レベル(0〜4) を指定する。tone は段階ごとのサイト全体の雰囲気(0〜4)。段階の一覧は data/story/stages.json。",
+  "tone": {
+    "start": 0,
+    "chapter1": 1,
+    "chapter2": 2,
+    "chapter3": 3,
+    "chapter4": 4,
+    "end": 4
+  },
+  "entries": {
+    "company-apply": {
+      "chapter1": 1,
+      "chapter2": 2,
+      "chapter3": 3,
+      "chapter4": 4,
+      "end": 4
+    },
+    "homepage-birthday": {
+      "chapter1": 1,
+      "chapter2": 2,
+      "chapter3": 3,
+      "chapter4": 4,
+      "end": 4
+    }
+  }
+}

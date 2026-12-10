@@ -8,49 +8,39 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/decay.css">
 </head>
-<body>
+<body data-page="diary">
     <header class="site-header">
         <div class="container site-header-inner">
             <a class="site-title" href="index.html">Ayuma Matsumura</a>
             <nav class="site-nav" aria-label="メインメニュー">
-                                    <a href="profile.html">
-                        PROFILE                    </a>
-                                    <a href="works.html">
-                        WORKS                    </a>
-                                    <a href="diary.html" aria-current="page">
-                        DIARY                    </a>
-                            </nav>
+                <a href="profile.html">PROFILE</a>
+                <a href="works.html">WORKS</a>
+                <a href="diary.html" aria-current="page">DIARY</a>
+            </nav>
         </div>
     </header>
 
     <header class="page-band">
-    <div class="container">
-        <p class="page-label">DIARY</p>
-        <h1 class="page-title">日記</h1>
-        <p class="page-lead">日々の出来事や、考えたことを残しています。</p>
-    </div>
-</header>
+        <div class="container">
+            <p class="page-label">DIARY</p>
+            <h1 class="page-title">日記</h1>
+            <p class="page-lead">日々の出来事や、考えたことを残しています。</p>
+        </div>
+    </header>
 
-<main class="container page">
+    <main class="container page">
+        <p>
+            <button type="button" id="decay-sound-toggle" class="work-link" aria-pressed="false">効果音：オフ</button>
+        </p>
 
-    <section class="diary-list">
-                    <article class="diary-entry">
-                <time class="diary-date" datetime="2026-02-15">2026-02-15</time>
-                <h2 class="diary-title">自分の好きな会社に応募した！</h2>
-                                    <p>今日はずっと入りたいと思ってたあの会社に応募してみました。僕、中学校の時にこの会社が開発したゲームが本当に大
-                                    好きで今でもふと思い出してやっているゲームだからずっとこの会社に入りたいと思っていたんです。この会社には入れ
-                                    たらもっと頑張らなきゃなぁ...</p>
-                            </article>
-                    <article class="diary-entry">
-                <time class="diary-date" datetime="2026-02-14">2026-02-14</time>
-                <h2 class="diary-title">ホームページ作成記念日</h2>
-                                    <p>今回から新しく日記を始めたいと思います！がんばろーということで、今日は自分のご褒美として誕生日ケーキを買って
-                                    来ました！実は僕の誕生日にポートフォリオメインで軽くサイトも作りたいなと思って今回作ってみました！これからも
-                                    頑張ってみようと思います！</p>
-                            </article>
-            </section>
-</main>
+        <p id="diary-notice" class="dev-notice" role="status" hidden></p>
+
+        <section class="diary-list" id="diary-list"></section>
+
+        <noscript><p>この日記を表示するには、ブラウザで JavaScript を有効にしてください。</p></noscript>
+    </main>
 
     <footer class="site-footer">
         <div class="container">
@@ -58,6 +48,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js" defer></script>
+    <script src="js/decay-sound.js" defer></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

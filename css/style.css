@@ -525,3 +525,360 @@ img {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* ---- セーブデータ（SAVE DATA） ---- */
+.save-note {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+.save-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+@media (min-width: 720px) {
+    .save-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.save-slot {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+}
+
+.save-slot-title {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+}
+
+.save-date {
+    margin: 0 0 12px;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+.save-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.save-form {
+    margin: 0;
+}
+
+.save-form button {
+    font: inherit;
+    padding: 8px 14px;
+    border: 1px solid var(--color-accent);
+    border-radius: 6px;
+    background: var(--color-accent);
+    color: #fff;
+    cursor: pointer;
+}
+
+.save-error {
+    border-color: #b00020;
+    color: #b00020;
+}
+
+/* ---- 日記へのコメント ---- */
+.diary-comments {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--color-line);
+}
+
+.comment-list {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+.comment-list li {
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    background: var(--color-accent-soft);
+    border-radius: 6px;
+}
+
+.comment-list p {
+    margin: 0;
+}
+
+.comment-date {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+.comment-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-end;
+}
+
+.comment-form label {
+    flex: 1 1 260px;
+    display: grid;
+    gap: 4px;
+    font-size: 0.9rem;
+}
+
+.comment-form input {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+}
+
+.comment-form button {
+    font: inherit;
+    padding: 8px 14px;
+    border: 1px solid var(--color-accent);
+    border-radius: 6px;
+    background: var(--color-accent);
+    color: #fff;
+    cursor: pointer;
+}
+
+.comment-note {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+
+/* 導入（メッセージウィンドウ）。画面いっぱいに重ねて、下のウィンドウに文を表示する */
+.opening {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--opening-bg, radial-gradient(ellipse at center, #1d2233 0%, #05060a 75%));
+}
+
+.opening[hidden] {
+    display: none;
+}
+
+.opening-window {
+    width: min(760px, 100%);
+    min-height: 160px;
+    padding: 18px 26px 14px;
+    background: rgba(8, 10, 24, 0.9);
+    border: 3px solid #f5f5f5;
+    border-radius: 6px;
+    box-shadow: 0 0 0 2px #05060a inset;
+    color: #f5f5f5;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    cursor: pointer;
+}
+
+.opening-speaker {
+    margin: 0 0 8px;
+    color: var(--color-button);
+    font-weight: bold;
+    letter-spacing: 0.06em;
+}
+
+.opening-page {
+    margin: 0 0 12px;
+}
+
+/* JavaScriptが動くときだけ、今のページ以外を隠す（JSがなければ全文を表示） */
+.js .opening-page {
+    display: none;
+}
+
+.js .opening-page.is-current {
+    display: block;
+}
+
+.opening-page.is-typing::after {
+    content: "▍";
+    color: var(--color-button);
+}
+
+.opening-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 0.85rem;
+}
+
+.opening-skip {
+    color: #cfcfcf;
+}
+
+.opening-next {
+    color: var(--color-button);
+    visibility: hidden;
+}
+
+.js .opening-next.is-ready {
+    visibility: visible;
+    animation: opening-blink 1s steps(2, start) infinite;
+}
+
+@keyframes opening-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js .opening-next.is-ready {
+        animation: none;
+    }
+}
+
+/* タイトル画面（導入の前）。ハッキング風：ぼかした背景、スキャンライン、ちらつき、文字のずれ */
+.title-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.js .title-screen {
+    display: flex;
+}
+
+.title-screen[hidden] {
+    display: none;
+}
+
+/* スキャンライン */
+.title-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+}
+
+/* 四隅を暗くする */
+.title-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+.title-screen-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    animation: title-flicker 4s infinite steps(1);
+}
+
+.title-screen-title {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    color: #d01f1f;
+    font-size: 40px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 14px rgba(208, 31, 31, 0.55);
+}
+
+/* 文字のずれ（緑と水色の2層を、ときどきずらして表示する） */
+.title-screen-title::before,
+.title-screen-title::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.title-screen-title::before {
+    color: #00ff66;
+    animation: glitch-a 3.2s infinite steps(1);
+}
+
+.title-screen-title::after {
+    color: #00e5ff;
+    animation: glitch-b 4.1s infinite steps(1);
+}
+
+.title-screen-start {
+    margin: 28px 0 0;
+    color: #00ff66;
+    font-family: monospace;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    animation: title-blink 1.4s steps(2, start) infinite;
+}
+
+@keyframes title-flicker {
+    0%, 100% { opacity: 1; }
+    47% { opacity: 0.88; }
+    49% { opacity: 1; }
+    83% { opacity: 0.94; }
+}
+
+@keyframes glitch-a {
+    0%, 89%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+    90% { opacity: 0.85; transform: translate(-4px, 0); clip-path: inset(12% 0 62% 0); }
+    92% { opacity: 0.85; transform: translate(3px, 0); clip-path: inset(55% 0 18% 0); }
+    94% { opacity: 0; }
+}
+
+@keyframes glitch-b {
+    0%, 91%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+    93% { opacity: 0.7; transform: translate(4px, 0); clip-path: inset(40% 0 35% 0); }
+    95% { opacity: 0.7; transform: translate(-3px, 0); clip-path: inset(70% 0 8% 0); }
+    97% { opacity: 0; }
+}
+
+@keyframes title-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+.title-noise {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.9;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .title-screen-inner,
+    .title-screen-title::before,
+    .title-screen-title::after,
+    .title-screen-start {
+        animation: none;
+    }
+}

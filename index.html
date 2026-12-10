@@ -9,47 +9,69 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="top">
     <header class="site-header">
         <div class="container site-header-inner">
             <a class="site-title" href="index.html">Ayuma Matsumura</a>
             <nav class="site-nav" aria-label="メインメニュー">
-                                    <a href="profile.html">
-                        PROFILE                    </a>
-                                    <a href="works.html">
-                        WORKS                    </a>
-                                    <a href="diary.html">
-                        DIARY                    </a>
-                            </nav>
+                <a href="profile.html">PROFILE</a>
+                <a href="works.html">WORKS</a>
+                <a href="diary.html">DIARY</a>
+            </nav>
         </div>
     </header>
 
-    <section class="hero-band">
-    <div class="container">
-        <p class="hero-label">HOME</p>
-        <h1 class="hero-title">松村　鮎間</h1>
-        <p class="hero-role">ゲームプログラマー（個人制作も行っています）</p>
-        <p class="hero-tagline">ゲームとものづくりが好きな個人のホームページです。</p>
-        <p class="hero-intro">ここでは、自己紹介、これまでに作ったもの、日々の出来事を置いています。気が向いたときに更新します。</p>
+    <!-- タイトル画面と導入は、初回だけ表示する（判定は js/game/pages/top.js）。 -->
+    <div class="title-screen" id="title-screen" role="button" tabindex="0" aria-label="タイトル。クリックで開始" hidden>
+        <div class="title-screen-inner">
+            <h1 class="title-screen-title" data-text="呪われたホームページ">呪われたホームページ</h1>
+            <p class="title-screen-start">クリックして開始</p>
+        </div>
+        <canvas class="title-noise" aria-hidden="true"></canvas>
     </div>
-</section>
+    <div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="導入" hidden>
+        <div class="opening-window">
+            <p class="opening-speaker"></p>
+            <div class="opening-body"></div>
+            <div class="opening-footer">
+                <a class="opening-skip" href="index.html">スキップ</a>
+                <span class="opening-next" aria-hidden="true">▼</span>
+            </div>
+        </div>
+    </div>
 
-<main class="container page-top">
-    <section class="entry-links" aria-label="ページへの入口">
-        <a class="entry-card" href="profile.html">
-            <span class="entry-name">PROFILE</span>
-            <span class="entry-desc">経歴と自己紹介</span>
-        </a>
-        <a class="entry-card" href="works.html">
-            <span class="entry-name">WORKS</span>
-            <span class="entry-desc">これまでに作ったもの</span>
-        </a>
-        <a class="entry-card" href="diary.html">
-            <span class="entry-name">DIARY</span>
-            <span class="entry-desc">日々の記録</span>
-        </a>
+    <section class="hero-band">
+        <div class="container">
+            <p class="hero-label">HOME</p>
+            <h1 class="hero-title">松村　鮎間</h1>
+            <p class="hero-role">ゲームプログラマー（個人制作も行っています）</p>
+            <p class="hero-tagline">ゲームとものづくりが好きな個人のホームページです。</p>
+            <p class="hero-intro">ここでは、自己紹介、これまでに作ったもの、日々の出来事を置いています。気が向いたときに更新します。</p>
+        </div>
     </section>
-</main>
+
+    <main class="container page-top">
+        <section class="entry-links" aria-label="ページへの入口">
+            <a class="entry-card" href="profile.html">
+                <span class="entry-name">PROFILE</span>
+                <span class="entry-desc">経歴と自己紹介</span>
+            </a>
+            <a class="entry-card" href="works.html">
+                <span class="entry-name">WORKS</span>
+                <span class="entry-desc">これまでに作ったもの</span>
+            </a>
+            <a class="entry-card" href="diary.html">
+                <span class="entry-name">DIARY</span>
+                <span class="entry-desc">日々の記録</span>
+            </a>
+            <a class="entry-card" href="save.html">
+                <span class="entry-name">SAVE DATA</span>
+                <span class="entry-desc">進行状況の保存と読み込み</span>
+            </a>
+        </section>
+
+        <section id="unlock-section"></section>
+    </main>
 
     <footer class="site-footer">
         <div class="container">
@@ -57,6 +79,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js" defer></script>
+    <script src="js/intro.js" defer></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

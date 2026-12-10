@@ -1,0 +1,207 @@
+/*
+ * 日記の腐敗演出とサイト全体の雰囲気（段階に応じて変わる）
+ * 画像は使わず、CSSのグラデーションとマスクだけで作る（外部の有料素材は使わない）。
+ * 段階は templates/diary.php の decay-N クラスと、layout.php の tone-N クラスで切り替える。
+ */
+
+/* ---- サイト全体の雰囲気（段階が進むほど、少しずつ暗く・くすむ） ---- */
+body {
+    transition: background-color 8s ease, color 8s ease;
+}
+body.tone-1 {
+    --color-bg: #ececec;
+    --color-hero-overlay: rgba(31, 32, 32, 0.45);
+}
+body.tone-2 {
+    --color-bg: #e0e2dd;
+    --color-accent: #2f7d52;
+    --color-hero-overlay: rgba(25, 28, 26, 0.55);
+}
+body.tone-3 {
+    --color-bg: #d2d4cf;
+    --color-accent: #3d6b4f;
+    --color-text: #1a1c1a;
+    --color-hero-overlay: rgba(18, 20, 18, 0.65);
+}
+body.tone-4 {
+    --color-bg: #bfc2bc;
+    --color-accent: #4a5a4f;
+    --color-card: #f1f0ea;
+    --color-text: #161816;
+    --color-hero-overlay: rgba(12, 14, 12, 0.75);
+}
+
+/* ---- 日記カードの腐敗 ---- */
+.diary-entry {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* 段階1：端の小さなシミ（文章は通常どおり読める） */
+.diary-entry.decay-1::before,
+.diary-entry.decay-2::before,
+.diary-entry.decay-3::before,
+.diary-entry.decay-4::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 97% 6%, rgba(70, 48, 22, 0.32) 0 5px, transparent 13px),
+        radial-gradient(circle at 3% 94%, rgba(70, 48, 22, 0.24) 0 4px, transparent 11px);
+}
+
+/* 段階2：茶色い変色、黒いカビの模様、端の欠け */
+.diary-entry.decay-2::after,
+.diary-entry.decay-3::after,
+.diary-entry.decay-4::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 88% 18%, rgba(30, 30, 25, 0.28) 0 10%, transparent 40%),
+        radial-gradient(ellipse at 12% 82%, rgba(30, 30, 25, 0.22) 0 12%, transparent 42%),
+        radial-gradient(circle at 60% 96%, rgba(30, 30, 25, 0.18) 0 6%, transparent 18%);
+    box-shadow: inset 0 0 22px 6px rgba(120, 82, 34, 0.38);
+}
+.diary-entry.decay-2,
+.diary-entry.decay-3,
+.diary-entry.decay-4 {
+    clip-path: polygon(0 0, 100% 0, 100% 95%, 96% 100%, 0 100%, 0 4%);
+}
+
+/* 段階3：紙面に穴が開く（マスクで抜く） */
+.diary-entry.decay-3 {
+    -webkit-mask-image:
+        radial-gradient(circle at 22% 38%, transparent 0 9px, #000 11px),
+        radial-gradient(circle at 74% 62%, transparent 0 13px, #000 15px),
+        radial-gradient(circle at 46% 88%, transparent 0 7px, #000 9px);
+    mask-image:
+        radial-gradient(circle at 22% 38%, transparent 0 9px, #000 11px),
+        radial-gradient(circle at 74% 62%, transparent 0 13px, #000 15px),
+        radial-gradient(circle at 46% 88%, transparent 0 7px, #000 9px);
+}
+
+/* 段階4：崩れて、ページの下へゆっくり落ちていく（一度だけ・ゆっくり） */
+.diary-entry.decay-4 {
+    -webkit-mask-image:
+        radial-gradient(circle at 18% 30%, transparent 0 14px, #000 17px),
+        radial-gradient(circle at 80% 70%, transparent 0 18px, #000 21px),
+        radial-gradient(circle at 50% 92%, transparent 0 16px, #000 19px);
+    mask-image:
+        radial-gradient(circle at 18% 30%, transparent 0 14px, #000 17px),
+        radial-gradient(circle at 80% 70%, transparent 0 18px, #000 21px),
+        radial-gradient(circle at 50% 92%, transparent 0 16px, #000 19px);
+    animation: decay-sag 8.4s linear forwards;
+    z-index: 2;
+}
+.diary-entry.decay-4 p,
+.diary-entry.decay-4 .diary-title {
+    color: rgba(33, 33, 33, 0.22);
+    filter: blur(0.4px);
+}
+
+@keyframes decay-sag {
+    /* 木の板のように、真下へゆっくり沈みながら傾く（ギギギ） */
+    0% {
+        transform: translateY(0) rotate(0deg);
+        animation-timing-function: ease-in;
+    }
+    /* 8秒あたりで、一気に真下へ落ちる（ガタッ） */
+    95% {
+        transform: translateY(40px) rotate(8deg);
+        animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6);
+    }
+    100% {
+        transform: translateY(110vh) rotate(10deg);
+    }
+}
+
+/* 「視差効果を減らす」設定の人には、動きを付けず、最終の状態を静止画で見せる */
+@media (prefers-reduced-motion: reduce) {
+    body {
+        transition: none;
+    }
+    .diary-entry.decay-4 {
+        animation: none;
+        transform: none;
+    }
+}
+
+/* ---- 腐敗4：黒青いインクに染まり、インクが上から垂れてくる ----
+ * 段階3の穴の表現は外し、インクでカード全体を染める。
+ * 色は外部素材を使わず、グラデーションだけで作る。 */
+.diary-entry.decay-4 {
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: #0a1430;
+}
+.diary-entry.decay-4::after {
+    background:
+        radial-gradient(ellipse at 28% 18%, rgba(16, 34, 84, 0.95) 0 38%, transparent 72%),
+        radial-gradient(ellipse at 82% 78%, rgba(6, 14, 40, 0.95) 0 34%, transparent 70%),
+        linear-gradient(180deg, rgba(14, 28, 70, 0.92), rgba(4, 8, 24, 0.97));
+    box-shadow: inset 0 0 26px 8px rgba(2, 4, 14, 0.85);
+}
+.diary-entry.decay-4 p,
+.diary-entry.decay-4 .diary-title,
+.diary-entry.decay-4 .diary-date {
+    color: rgba(150, 175, 240, 0.3);
+}
+
+/* 垂れるインク（段階4のカードの中だけに表示） */
+.ink-drips {
+    display: none;
+}
+.diary-entry.decay-4 .ink-drips {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+.diary-entry.decay-4 .ink-drip {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: 7px;
+    height: var(--len);
+    border-radius: 0 0 7px 7px / 0 0 12px 12px;
+    background: linear-gradient(180deg, #0b1a44, #040a20);
+    transform-origin: top center;
+    transform: scaleY(0);
+    animation: ink-drip 6s ease-in var(--delay) forwards;
+}
+/* 先端の、少し膨らんだ雫 */
+.diary-entry.decay-4 .ink-drip::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 12px;
+    height: 12px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #040a20;
+}
+@keyframes ink-drip {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .diary-entry.decay-4 .ink-drip {
+        animation: none;
+        transform: scaleY(1);
+    }
+}
