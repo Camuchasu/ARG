@@ -882,3 +882,63 @@ img {
         animation: none;
     }
 }
+
+/* バッドエンド：トップのページ（背景）の上に、両手を重ねる。表示の強さは js（ending.js）が時間で変える */
+.ending-bad {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    pointer-events: none;
+}
+.ending-bad[hidden] {
+    display: none;
+}
+.ending-hands {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(60px);
+    will-change: opacity, transform;
+}
+.ending-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.ending-window {
+    position: absolute;
+    left: 50%;
+    top: 12vh;
+    transform: translateX(-50%);
+    width: min(640px, 92vw);
+    padding: 20px 24px;
+    background: rgba(0, 0, 0, 0.82);
+    border: 1px solid #6a8f6a;
+    color: #d8f0d8;
+    font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.9;
+    pointer-events: auto;
+}
+.ending-window[hidden] {
+    display: none;
+}
+.ending-label {
+    margin: 0 0 8px;
+    font-family: "Roboto", monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: #7fbf7f;
+}
+.ending-text p {
+    margin: 0 0 10px;
+}
+.ending-close {
+    margin-top: 10px;
+    padding: 6px 16px;
+    background: transparent;
+    color: #d8f0d8;
+    border: 1px solid #6a8f6a;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+}

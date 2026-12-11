@@ -79,6 +79,67 @@
         </div>
     </footer>
 
+    <!-- バッドエンド（js/game/ending.js が、条件を満たしたときだけ表示する） -->
+    <div class="ending-bad" id="ending-bad" hidden>
+        <div class="ending-hands">
+        <svg class="ending-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <defs>
+                <linearGradient id="ending-skin" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#a87b64"/>
+                    <stop offset="0.38" stop-color="#e8bea5"/>
+                    <stop offset="0.62" stop-color="#d09f86"/>
+                    <stop offset="1" stop-color="#8a5d4b"/>
+                </linearGradient>
+                <linearGradient id="ending-fade" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0.8" stop-color="#050505" stop-opacity="0"/>
+                    <stop offset="1" stop-color="#050505" stop-opacity="0.55"/>
+                </linearGradient>
+                <g id="ending-hand">
+                    <!-- 腕（画面の下へ続く） -->
+                    <path d="M-92 300 C-100 200 -92 110 -84 20 L84 20 C92 110 100 200 92 300 Z" fill="url(#ending-skin)"/>
+                    <!-- 手のひら -->
+                    <path d="M-86 30 C-98 -10 -96 -70 -82 -98 L82 -98 C96 -70 98 -10 86 30 Z" fill="url(#ending-skin)"/>
+                    <path d="M-50 -40 Q-30 -22 0 -30 Q20 -36 40 -20" fill="none" stroke="#5a362a" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
+                    <!-- 親指 -->
+                    <rect x="-106" y="-70" width="38" height="110" rx="19" fill="url(#ending-skin)" transform="rotate(-36 -87 -15)"/>
+                    <!-- 人差し指 -->
+                    <g transform="rotate(-5 -54 -90)">
+                        <rect x="-70" y="-190" width="32" height="106" rx="16" fill="url(#ending-skin)"/>
+                        <ellipse cx="-54" cy="-176" rx="8" ry="12" fill="#f2d9cc" opacity="0.5"/>
+                        <path d="M-62 -140 Q-54 -137 -46 -140" fill="none" stroke="#5a362a" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
+                    </g>
+                    <!-- 中指 -->
+                    <g transform="rotate(-1 -18 -90)">
+                        <rect x="-34" y="-204" width="32" height="120" rx="16" fill="url(#ending-skin)"/>
+                        <ellipse cx="-18" cy="-190" rx="8" ry="12" fill="#f2d9cc" opacity="0.5"/>
+                        <path d="M-26 -152 Q-18 -149 -10 -152" fill="none" stroke="#5a362a" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
+                    </g>
+                    <!-- 薬指 -->
+                    <g transform="rotate(3 18 -90)">
+                        <rect x="2" y="-188" width="32" height="104" rx="16" fill="url(#ending-skin)"/>
+                        <ellipse cx="18" cy="-174" rx="8" ry="12" fill="#f2d9cc" opacity="0.5"/>
+                        <path d="M10 -138 Q18 -135 26 -138" fill="none" stroke="#5a362a" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
+                    </g>
+                    <!-- 小指 -->
+                    <g transform="rotate(8 53 -90)">
+                        <rect x="38" y="-172" width="30" height="88" rx="15" fill="url(#ending-skin)"/>
+                        <ellipse cx="53" cy="-160" rx="7" ry="10" fill="#f2d9cc" opacity="0.5"/>
+                        <path d="M46 -120 Q53 -117 60 -120" fill="none" stroke="#5a362a" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
+                    </g>
+                </g>
+            </defs>
+            <use href="#ending-hand" transform="translate(410 800)"/>
+            <use href="#ending-hand" transform="translate(790 800) scale(-1 1)"/>
+            <rect x="0" y="0" width="1200" height="800" fill="url(#ending-fade)"/>
+        </svg>
+        </div>
+        <div class="ending-window" hidden>
+            <p class="ending-label"></p>
+            <div class="ending-text"></div>
+            <button type="button" class="ending-close">閉じる</button>
+        </div>
+    </div>
+
     <script src="js/intro.js" defer></script>
     <script type="module" src="js/main.js"></script>
 </body>

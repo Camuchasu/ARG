@@ -4,6 +4,7 @@ import { hasFlag, addFlag } from '../store.js';
 import * as story from '../story.js';
 import { h } from '../dom.js';
 import { isUnlocked, hasClue, tryUnlock } from '../unlock.js';
+import { badEndingDue, playBadEnding } from '../ending.js';
 
 export function renderTop(content) {
     const stage = story.currentStage();
@@ -12,7 +13,8 @@ export function renderTop(content) {
     const title = document.getElementById('title-screen');
     const opening = document.getElementById('opening');
 
-    if (hasFlag('opening_seen')) {
+    const showingOpening = !hasFlag('opening_seen');
+    if (!showingOpening) {
         title?.remove();
         opening?.remove();
     } else {
@@ -22,6 +24,11 @@ export function renderTop(content) {
     }
 
     renderUnlockSection(content);
+
+    // 導入と同じ訪問では、バッドエンドを出さない（次の訪問で出る）
+    if (!showingOpening && badEndingDue(content)) {
+        playBadEnding(content);
+    }
 }
 
 function fillOpening(content, opening) {

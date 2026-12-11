@@ -15,7 +15,7 @@ async function loadJson(path) {
 }
 
 export async function loadContent() {
-    const [stages, triggers, decay, relations, intro, secret, unlock, diary] = await Promise.all([
+    const [stages, triggers, decay, relations, intro, secret, unlock, endingBad, diary] = await Promise.all([
         loadJson('story/stages'),
         loadJson('story/triggers'),
         loadJson('story/decay'),
@@ -23,9 +23,10 @@ export async function loadContent() {
         loadJson('story/intro'),
         loadJson('story/secret'),
         loadJson('story/unlock'),
+        loadJson('story/ending_bad'),
         loadJson('diary'),
     ]);
-    const content = { stages, triggers, decay, relations, intro, secret, unlock, diary };
+    const content = { stages, triggers, decay, relations, intro, secret, unlock, ending_bad: endingBad, diary };
     validate(content);
     return content;
 }
