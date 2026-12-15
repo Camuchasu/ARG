@@ -1,16 +1,18 @@
 /*
- * タイトル画面と導入（メッセージウィンドウ）の表示。
- * 初回かどうかは js/game/pages/top.js が判定し、初回のときだけ window.ArgIntro.start() を呼ぶ。
- * タイトル：クリック or Enter / Space で導入へ。背景のノイズは、タイトル中だけ動く。
+ * タイトル画面と導入（メッセージウィンドウ）。
+ * タイトルは訪問のたびに出す。導入は初回だけ（js/game/pages/top.js が options.opening で伝える）。
+ * タイトル：クリック or Enter / Space で次へ。背景のノイズは、タイトル中だけ動く。
  * 導入：クリック or Enter / Space で次へ。文字を表示中にクリックすると、その行を全部表示する。Esc でスキップ。
+ * ウィンドウ（window.ArgIntro）：start（訪問の最初）と showTitle（BAD END のあとなど、もう一度出すとき）。
  */
 (function () {
     'use strict';
 
     var noiseTimer = null;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ---------- タイトル画面のノイズ（横にずれたスライス状のグリッチ） ----------
-    function startNoise(canvas, reduceMotion) {
+    function startNoise(canvas) {
         var ctx = canvas.getContext('2d');
 
         function resize() {
@@ -58,7 +60,7 @@
     }
 
     // ---------- 導入（メッセージウィンドウ） ----------
-    function startOpening(root, reduceMotion) {
+    function startOpening(root) {
         var pages = Array.prototype.slice.call(root.querySelectorAll('.opening-page'));
         var next = root.querySelector('.opening-next');
         var skip = root.querySelector('.opening-skip');
@@ -166,48 +168,68 @@
         }
     }
 
-    /**
-     * タイトル → 導入の順に表示する。root は導入の要素、title はタイトル画面の要素。
-     */
-    function start(root, title) {
+    // ---------- タイトル ----------
+    // タイトルを出し、クリック or Enter / Space で隠してから onDone を呼ぶ
+    function showTitle(title, onDone) {
         document.documentElement.classList.add('js');
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (!title) {
-            startOpening(root, reduceMotion);
-            return;
-        }
-
-        // タイトルが出ている間は、導入を隠す
-        root.hidden = true;
         title.hidden = false;
         var noiseCanvas = title.querySelector('.title-noise');
         if (noiseCanvas) {
-            startNoise(noiseCanvas, reduceMotion);
+            startNoise(noiseCanvas);
         }
 
-        var started = false;
-        function startFromTitle() {
-            if (started) {
+        var finished = false;
+        function finish() {
+            if (finished) {
                 return;
             }
-            started = true;
+            finished = true;
             stopNoise();
             title.hidden = true;
+            title.removeEventListener('click', finish);
             document.removeEventListener('keydown', onTitleKey);
-            startOpening(root, reduceMotion);
+            onDone();
         }
 
         function onTitleKey(e) {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                startFromTitle();
+                finish();
             }
         }
 
-        title.addEventListener('click', startFromTitle);
+        title.addEventListener('click', finish);
         document.addEventListener('keydown', onTitleKey);
     }
 
-    window.ArgIntro = { start: start };
+    /**
+     * 訪問の最初に呼ぶ。タイトルを出し、終わったら導入（options.opening のとき）か、options.onTitleDone を呼ぶ。
+     * root は導入の要素、title はタイトル画面の要素。
+     */
+    function start(root, title, options) {
+        document.documentElement.classList.add('js');
+        var opts = options || {};
+        var onTitleDone = opts.onTitleDone || function () {};
+
+        if (!title) {
+            if (opts.opening && root) {
+                startOpening(root);
+            }
+            return;
+        }
+
+        // タイトルが出ている間は、導入を隠す
+        if (root) {
+            root.hidden = true;
+        }
+        showTitle(title, function () {
+            if (opts.opening && root) {
+                startOpening(root);
+            } else {
+                onTitleDone();
+            }
+        });
+    }
+
+    window.ArgIntro = { start: start, showTitle: showTitle };
 })();

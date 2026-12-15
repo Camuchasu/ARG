@@ -13,21 +13,25 @@ export function renderTop(content) {
     const title = document.getElementById('title-screen');
     const opening = document.getElementById('opening');
 
-    const showingOpening = !hasFlag('opening_seen');
-    if (!showingOpening) {
-        title?.remove();
-        opening?.remove();
-    } else {
+    // 導入（メッセージウィンドウ）は初回だけ。タイトルは BAD END のあとだけ出す
+    const firstVisit = !hasFlag('opening_seen');
+    if (firstVisit) {
         addFlag('opening_seen', true);
         fillOpening(content, opening);
-        window.ArgIntro.start(opening, title);
+    } else {
+        opening?.remove();
     }
 
     renderUnlockSection(content);
 
-    // 導入と同じ訪問では、バッドエンドを出さない（次の訪問で出る）
-    if (!showingOpening && badEndingDue(content)) {
-        playBadEnding(content);
+    if (firstVisit) {
+        window.ArgIntro.start(opening, null, { opening: true });
+        return;
+    }
+
+    // 2回目以降：BAD END の条件を満たしていれば BAD END を出す。閉じたらタイトルへ戻し、そこからトップへ
+    if (title && badEndingDue(content)) {
+        playBadEnding(content, () => window.ArgIntro.showTitle(title, () => {}));
     }
 }
 

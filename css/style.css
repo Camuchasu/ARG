@@ -899,16 +899,106 @@ img {
     opacity: 0;
     transform: translateY(60px);
     will-change: opacity, transform;
+    z-index: 1;
 }
-.ending-svg {
-    display: block;
+.ending-hands-img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(1500px, 170vw);
+    height: auto;
+    pointer-events: none;
+}
+.ending-dark {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    z-index: 0; /* 背景の黒。両手より後ろ */
+}
+/* 演出中にメニューを押したときに出す、ゲーム内の偽のエラー窓（本物のエラーではない） */
+.fake-error {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: min(420px, 86vw);
+    background: #1a1a1a;
+    border: 1px solid #8a1a1a;
+    box-shadow: 0 0 24px rgba(180, 20, 20, 0.5);
+    color: #eee;
+    pointer-events: auto;
+}
+.fake-error-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: #7a1212;
+    font-weight: 700;
+}
+.fake-error-x,
+.fake-error-ok {
+    background: #2a2a2a;
+    color: #eee;
+    border: 1px solid #777;
+    padding: 4px 14px;
+    font: inherit;
+    cursor: pointer;
+}
+.fake-error-x {
+    padding: 0 8px;
+}
+.fake-error-body {
+    padding: 22px 18px;
+    font-size: 1.1rem;
+}
+.fake-error-body p {
+    margin: 0;
+}
+.fake-error-foot {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 14px 14px;
+}
+/* 目のあとに出す部屋の画像（真っ暗な画面から、ふわっと出し入れする） */
+.ending-room {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 600ms ease;
+}
+.ending-title {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-family: "Roboto", monospace;
+    font-size: clamp(40px, 9vw, 96px);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #d01f1f;
+    text-shadow: 0 0 14px rgba(208, 31, 31, 0.5);
+    white-space: nowrap;
+    opacity: 0;
+    z-index: 3;
+    transition: opacity 800ms ease;
+}
+.ending-title[hidden] {
+    display: none;
 }
 .ending-window {
     position: absolute;
     left: 50%;
-    top: 12vh;
+    bottom: 8vh;
     transform: translateX(-50%);
     width: min(640px, 92vw);
     padding: 20px 24px;
@@ -918,17 +1008,12 @@ img {
     font-family: "Noto Sans JP", sans-serif;
     line-height: 1.9;
     pointer-events: auto;
+    z-index: 3;
 }
 .ending-window[hidden] {
     display: none;
 }
-.ending-label {
-    margin: 0 0 8px;
-    font-family: "Roboto", monospace;
-    font-size: 13px;
-    letter-spacing: 0.2em;
-    color: #7fbf7f;
-}
+
 .ending-text p {
     margin: 0 0 10px;
 }
@@ -941,4 +1026,58 @@ img {
     font: inherit;
     cursor: pointer;
     pointer-events: auto;
+}
+
+/* バッドエンドの会話（画面の下に出す） */
+.ending-dialogue {
+    position: absolute;
+    left: 50%;
+    bottom: 8vh;
+    transform: translateX(-50%);
+    width: min(640px, 92vw);
+    min-height: 4.5em;
+    padding: 18px 24px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid #6a8f6a;
+    color: #e8f5e8;
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 17px;
+    line-height: 1.9;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 4; /* 部屋の画像より前 */
+}
+.ending-dialogue[hidden] {
+    display: none;
+}
+.ending-dialogue-text {
+    margin: 0;
+    white-space: pre-wrap;
+}
+.ending-dialogue-next {
+    position: absolute;
+    right: 14px;
+    bottom: 6px;
+    color: #7fbf7f;
+}
+.ending-dialogue-next[hidden],
+.ending-dialogue-lines[hidden] {
+    display: none;
+}
+.ending-sfx {
+    display: none;
+}
+
+/* バッドエンドの目の画像（両手のあと、一瞬だけ全面に出す） */
+.ending-eyes {
+    position: absolute;
+    top: 6vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(600px, 70vw);
+    height: auto;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: screen; /* 画像の黒い部分を透かし、背景の黒と手を見せる */
 }
